@@ -6,8 +6,3 @@ Website ôn tập kiểm thử phần mềm gồm 6 chương, 480 câu hỏi (12
 - Mở `dist/index.html` hoặc chạy static server từ `dist`.
 - Chạy `node test.cjs` để kiểm tra tạo đề, chấm điểm, làm lại, hết giờ và lưu trữ.
 
-## Deploy ngoài ChatGPT
-- Netlify: kết nối repository, chọn nhánh mặc định, publish directory `dist`; không cần build command.
-- Vercel: import repository, chọn Other, output directory `dist`; không cần build command.
-- Không cần backend hay khóa API. Repo có thể private, website có thể public.
-- Lịch sử không tự đồng bộ giữa thiết bị hoặc tên miền khác nhau; dùng xuất/nhập dữ liệu.
