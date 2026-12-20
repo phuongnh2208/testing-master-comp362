@@ -38,7 +38,8 @@ const bad=JSON.parse(JSON.stringify(data));bad.active.questions[0].id="x';alert(
 const badOpt=JSON.parse(JSON.stringify(data));badOpt.active.questions[0].options[0]='<script>alert(1)</script>';rejected=false;try{readState(badOpt)}catch(e){rejected=true}assertTest(rejected,'invalid option accepted');
 const badStat=JSON.parse(JSON.stringify(data));badStat.answers[chosen.id]={total:1,correct:2,wrong:0,last:true};rejected=false;try{readState(badStat)}catch(e){rejected=true}assertTest(rejected,'invalid stats accepted');
 const altered=JSON.parse(JSON.stringify(data));altered.history[0].correct=60;assertTest(readState(altered).history[0].correct===0,'tampered score accepted');
-assertTest(BANK.length===480&&BANK.filter(q=>q.group==='A').length===120&&BANK.filter(q=>q.group==='B').length===300&&BANK.filter(q=>q.group==='C').length===60,'bank count');
+assertTest(BANK.length===515&&BANK.filter(q=>q.group==='A').length===155&&BANK.filter(q=>q.group==='B').length===300&&BANK.filter(q=>q.group==='C').length===60,'bank count');
+assertTest([26,20,24,34,30,21].every((n,i)=>BANK.filter(q=>q.group==='A'&&q.chapter===i+1).length===n),'CST chapter counts');
 assertTest(BANK.every(q=>q.options.length===4&&new Set(q.options).size===4&&q.answers.length&&q.answers.every(i=>Number.isInteger(i)&&i>=0&&i<4)),'question schema');
 assertTest(BANK.every(q=>!('originalWrong' in q)),'personal flags remain');
 console.log(all+' additional generated exams validated; duplicates, reference/recent variation, late timer, double submit, practice lock, restoration and invalid backup checks passed');
