@@ -4,18 +4,18 @@ const stored={};let ctx={window:{scrollTo(){}},document:{getElementById:node,bod
 const test=`
 function validate(qs,n,ch) {
  if(qs.length!==n||new Set(qs.map(q=>q.id)).size!==n)throw Error('count/unique');
- ['A','B','C'].forEach((g,i)=>{if(qs.filter(q=>q.group===g).length!==Math.round(n*[.6,.3,.1][i]))throw Error('ratio')});
+ ['A','B','C'].forEach((g,i)=>{if(qs.filter(q=>q.group===g).length!==Math.round(n*[.7,.2,.1][i]))throw Error('ratio')});
  if(ch&&qs.some(q=>q.chapter!==ch))throw Error('chapter');
  if(!ch&&new Set(qs.map(q=>q.chapter)).size!==6)throw Error('coverage');
  qs.forEach(q=>{let orig=BANK.find(x=>x.id===q.id);if(q.options[q.answers[0]]!==orig.options[orig.answers[0]])throw Error('shuffle mapping')});
 }
-for(let i=0;i<40;i++){for(let ch=1;ch<7;ch++){for(let n of [10,20,30])validate(generate(ch,n,'practice'),n,ch)}validate(generate(0,60,'exam'),60,0)}
+for(let i=0;i<40;i++){for(let ch=1;ch<7;ch++){for(let n of [10,20,30].filter(n=>available(ch,n)))validate(generate(ch,n,'practice'),n,ch)}validate(generate(0,60,'exam'),60,0)}
 let a=generate(0,60,'exam');data.active=newSession('exam',0,a);for(let i=0;i<30;i++)data.active.responses[a[i].id]=a[i].answers;for(let i=30;i<50;i++)data.active.responses[a[i].id]=[(a[i].answers[0]+1)%4];finish();
 if(result.correct!==30||result.wrong!==20||result.empty!==10||score(result)!=='5.00')throw Error('scoring');
 let next=generate(0,60,'exam');validate(next,60,0);if(next.every(q=>a.some(v=>v.id===q.id)))throw Error('same exam');
 let snap=JSON.stringify(data.history[0].questions);retryOld();if(JSON.stringify(data.active.questions)!==snap)throw Error('retry mismatch');
 data.active.deadline=Date.now()-100;tick();if(data.active||!data.history[0].auto)throw Error('auto submission');
-go('history');go('bank');go('wrong');go('stats'); console.log('720 chapter exams and 40 whole exams valid; scoring, old/new exam, auto-submit, history render passed')
+go('history');go('bank');go('wrong');go('stats'); console.log('680 chapter exams and 40 whole exams valid; scoring, old/new exam, auto-submit, history render passed')
 `;
 vm.runInContext(test,ctx);assert(JSON.parse(stored['testing-master-362-v1']).history.length===2);console.log('Persistence snapshot validated')
 vm.runInContext(`
@@ -23,7 +23,7 @@ const assertTest=(ok,msg)=>{if(!ok)throw Error(msg)};
 const prior=blank();data=prior;
 let all=0;
 for(let i=0;i<100;i++){
- for(let ch=1;ch<=6;ch++)for(let n of [10,20,30]){
+ for(let ch=1;ch<=6;ch++)for(let n of [10,20,30].filter(n=>available(ch,n))){
   const q=generate(ch,n,'practice');validate(q,n,ch);assertTest(new Set(q.map(questionKey)).size===n,'duplicate text');all++;
  }
  let q=generate(0,60,'exam');validate(q,60,0);assertTest(new Set(q.map(questionKey)).size===60,'duplicate text');all++;
@@ -43,4 +43,55 @@ assertTest([26,20,24,34,30,21].every((n,i)=>BANK.filter(q=>q.group==='A'&&q.chap
 assertTest(BANK.every(q=>q.options.length===4&&new Set(q.options).size===4&&q.answers.length&&q.answers.every(i=>Number.isInteger(i)&&i>=0&&i<4)),'question schema');
 assertTest(BANK.every(q=>!('originalWrong' in q)),'personal flags remain');
 console.log(all+' additional generated exams validated; duplicates, reference/recent variation, late timer, double submit, practice lock, restoration and invalid backup checks passed');
+`,ctx)
+
+vm.runInContext(`
+data=blank();
+for(let ch=1;ch<=6;ch++)for(let [kind,g] of Object.entries(SOURCE_MODE)){
+ const total=count(ch,g);
+ for(let n of [10,20,total]){
+  const qs=generate(ch,n,kind);
+  assertTest(qs.length===n&&new Set(qs.map(q=>q.id)).size===n&&qs.every(q=>q.chapter===ch&&q.group===g),'source isolation');
+  assertTest(qs.every(q=>q.answers.map(i=>q.options[i]).join('|')===BANK.find(b=>b.id===q.id).answers.map(i=>BANK.find(b=>b.id===q.id).options[i]).join('|')),'answer mapping');
+ }
+ const qs=generate(ch,total,kind);
+ assertTest(qs.length===BANK.filter(q=>q.chapter===ch&&q.group===g).length,'all questions');
+ data.active=newSession(kind,ch,qs);
+ const q=qs[0];choose(q.answers[0]);checkAnswer();save();
+ assertTest(readState(JSON.parse(localStorage.getItem(KEY))).active.kind===kind,'source resume');
+ const tampered=JSON.parse(JSON.stringify(data));tampered.active.questions[0]=questionCopy(BANK.find(q=>q.chapter===ch&&q.group!==g));
+ let rejected=false;try{readState(tampered)}catch(e){rejected=true}
+ assertTest(rejected,'source tamper accepted');
+ finish();const restored=readState(JSON.parse(localStorage.getItem(KEY)));
+ assertTest(restored.history[0].kind===kind&&restored.history[0].correct===1,'source history');
+ newFromResult();
+ assertTest(data.active.kind===kind&&data.active.questions.every(q=>q.group===g&&q.chapter===ch),'new source set');
+ data.active=null;
+ retryOld();assertTest(data.active.kind===kind&&JSON.stringify(data.active.questions)===JSON.stringify(qs),'retry source');
+ data.active=null;
+ selectChapter(ch,kind);assertTest($('content').innerHTML.includes('Tất cả ('+total+')'),'full-count control missing');
+}
+go('teacher');assertTest($('content').innerHTML.includes('26 câu')&&$('content').innerHTML.includes('34 câu'),'quiz chapter counts not rendered');
+go('terms');assertTest($('content').innerHTML.includes('66 câu')&&$('content').innerHTML.includes('78 câu'),'term chapter counts not rendered');
+assertTest(readState(JSON.parse(JSON.stringify(data))).history.length===12,'history restoration');
+console.log('Source modes passed: all six chapters, exact source counts, answer mapping, full sets, resume, tamper detection, new/old attempts, history and chapter UI');
+`,ctx)
+
+vm.runInContext(`
+data=blank();
+const legacyQs=['A','B','C'].flatMap((g,i)=>BANK.filter(q=>q.chapter===2&&q.group===g).slice(0,[18,9,3][i]));
+const legacy=newSession('practice',2,legacyQs);data.active=legacy;
+let loaded=readState(JSON.parse(JSON.stringify(data)));assertTest(loaded.active.questions.length===30&&matchesQuota(loaded.active.questions,LEGACY_PERCENT),'legacy active rejected');
+finish();loaded=readState(JSON.parse(JSON.stringify(data)));assertTest(loaded.history[0].id===legacy.id,'legacy history rejected');
+retryOld();assertTest(matchesQuota(data.active.questions,LEGACY_PERCENT),'legacy retry changed');
+data.active=null;newFromResult();assertTest(page==='config'&&cfg.chapter===2&&cfg.count===20,'legacy new exam fallback');
+assertTest(!available(2,30)&&available(2,20)&&[1,3,4,5,6].every(ch=>available(ch,30)),'mixed availability');
+assertTest($('content').innerHTML.includes('đề 30 câu cần 21 câu quiz'),'chapter 2 explanatory note');
+let badQuota=false;try{generate(2,30,'practice')}catch(e){badQuota=true}assertTest(badQuota,'insufficient mixed quota accepted');
+const full=generate(0,60,'exam');assertTest([42,12,6].every((n,i)=>full.filter(q=>q.group===['A','B','C'][i]).length===n),'new full exam quota');
+const oldExamQs=['A','B','C'].flatMap((g,i)=>{let list=BANK.filter(q=>q.group===g);if(g==='A'){const first=Array.from({length:6},(_,c)=>list.find(q=>q.chapter===c+1));return first.concat(list.filter(q=>!first.includes(q)).slice(0,30))}return list.slice(0,[36,18,6][i])});
+data.active=newSession('exam',0,oldExamQs);assertTest(matchesQuota(readState(JSON.parse(JSON.stringify(data))).active.questions,LEGACY_PERCENT),'legacy exam rejected');
+data.active=null;go('home');assertTest($('content').innerHTML.includes('70:20:10')&&!$('content').innerHTML.includes('60:30:10'),'home ratio outdated');
+go('exam');assertTest($('content').innerHTML.includes('<strong>42</strong>')&&$('content').innerHTML.includes('<strong>12</strong>'),'exam split outdated');
+console.log('70/20/10 quota, insufficient chapter handling, old 60/30/10 history/resume/retry and UI passed');
 `,ctx)
