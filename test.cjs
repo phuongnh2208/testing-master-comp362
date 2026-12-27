@@ -126,3 +126,13 @@ data.active=newSession('quiz-only',2,generate(2,10,'quiz-only'));finish();
 assertTest(resultSelection===0&&questionResultGrid(result).split('class="result-question empty').length-1===10&&$('content').innerHTML.includes('Câu 1 / 10'),'new attempt reset failed');
 console.log('Inline question review passed: 60 ordered buttons, status colors, same-page detail, selected answer, previous/next, bookmark, unchanged answers, history and new attempt reset');
 `,ctx)
+
+vm.runInContext(`
+go('history');
+const backupHtml=$('content').innerHTML;
+assertTest(backupHtml.includes('Nhập bản sao</button></div><input type="file" id="import" accept=".json,application/json" hidden'),'file picker not hidden outside button row');
+assertTest(backupHtml.includes('onclick="exportData()"')&&backupHtml.includes('onclick="openBackupPicker()"'),'backup buttons missing');
+let pickerOpened=false;$('import').click=()=>{pickerOpened=true};openBackupPicker();assertTest(pickerOpened,'hidden picker does not open');
+console.log('Backup controls passed: hidden file picker outside the button row, export and import actions retained');
+`,ctx)
+assert(fs.readFileSync('dist/style.css','utf8').includes('#import[hidden]{display:none!important}'),'file picker CSS not hidden');
