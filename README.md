@@ -4,7 +4,7 @@ Website ôn tập kiểm thử phần mềm gồm 6 chương, 515 câu hỏi (15
 
 Đề 30 câu chương 2 không đủ 21 câu quiz gốc nên chỉ có 10 hoặc 20 câu; các đề cũ tỷ lệ 60/30/10 vẫn đọc và làm lại được.
 
-Trang kết quả hiển thị toàn bộ số câu theo thứ tự đề, phân biệt đúng (xanh), sai (đỏ), bỏ trống (xám). Bấm vào một số câu để mở đúng câu đó trong phần xem lại.
+Trang kết quả hiển thị toàn bộ số câu theo thứ tự đề, phân biệt đúng (xanh), sai (đỏ), bỏ trống (xám). Bảng số câu nằm cạnh phần nội dung (trên màn hình nhỏ nằm phía trên). Bấm vào một số câu để hiển thị đúng câu đó ngay trong trang kết quả, không chuyển trang; có nút câu trước/sau.
 
 ## Chạy và kiểm thử
 - Mở `dist/index.html` hoặc chạy static server từ `dist`.
