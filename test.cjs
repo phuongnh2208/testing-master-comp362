@@ -95,3 +95,25 @@ data.active=null;go('home');assertTest($('content').innerHTML.includes('70:20:10
 go('exam');assertTest($('content').innerHTML.includes('<strong>42</strong>')&&$('content').innerHTML.includes('<strong>12</strong>'),'exam split outdated');
 console.log('70/20/10 quota, insufficient chapter handling, old 60/30/10 history/resume/retry and UI passed');
 `,ctx)
+
+vm.runInContext(`
+data=blank();
+const gridQs=generate(0,60,'exam');data.active=newSession('exam',0,gridQs);
+for(let i=0;i<40;i++)data.active.responses[gridQs[i].id]=gridQs[i].answers;
+for(let i=40;i<55;i++)data.active.responses[gridQs[i].id]=[(gridQs[i].answers[0]+1)%gridQs[i].options.length];
+finish();
+const gridHtml=questionResultGrid(result);
+const gridCount=(state)=>gridHtml.split('class="result-question '+state+'"').length-1;
+assertTest(gridCount('correct')===40&&gridCount('incorrect')===15&&gridCount('empty')===5,'wrong grid colors');
+assertTest(gridHtml.includes('aria-label="Câu 1 · Đúng"')&&gridHtml.includes('aria-label="Câu 41 · Sai"')&&gridHtml.includes('aria-label="Câu 60 · Bỏ trống"'),'wrong question labels or order');
+assertTest($('content').innerHTML.includes(gridHtml),'grid not included in results');
+let focused=false,scrolled=false;$('review-question-41').focus=()=>{focused=true};$('review-question-41').scrollIntoView=()=>{scrolled=true};
+openResultQuestion(40);
+assertTest(page==='review'&&reviewMode==='all'&&focused&&scrolled&&$('content').innerHTML.includes('id="review-question-41"'),'question navigation failed');
+go('result');assertTest($('content').innerHTML.includes(gridHtml),'return to results lost grid');
+let saved=readState(JSON.parse(JSON.stringify(data)));data=saved;viewHistory(0);
+assertTest($('content').innerHTML.includes(gridHtml),'history result grid missing');
+data.active=newSession('quiz-only',2,generate(2,10,'quiz-only'));finish();
+assertTest(questionResultGrid(result).split('class="result-question empty"').length-1===10,'short practice grid incorrect');
+console.log('Question overview passed: 60 ordered buttons, status colors/counts, click navigation, return, history and short practice');
+`,ctx)

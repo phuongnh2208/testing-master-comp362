@@ -24,3 +24,22 @@ header,.card,dialog{background:var(--cream);color:var(--ink)}
 .option.incorrect{background:#fbe2df}
 button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#41678d}
 @media(max-width:760px){body.menu-open aside{box-shadow:0 0 0 100vmax #344f6866}}
+
+
+/* Result overview: every question is a keyboard-accessible, color-coded link to its review. */
+.result-overview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.result-overview-head .sub{margin:5px 0 0}
+.result-legend-list{display:flex;gap:8px;flex-wrap:wrap}
+.result-legend{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:5px 9px;font-size:14px;font-weight:600}
+.result-question-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.result-question{min-height:43px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;transition:filter .15s,border-color .15s,transform .15s}
+.result-question-icon{font-size:13px}
+.result-question.correct,.result-legend.correct{background:#d9f2e2;color:#16643b;border-color:#8bc8a1}
+.result-question.incorrect,.result-legend.incorrect{background:#fbe2e3;color:#9e2633;border-color:#e6a3aa}
+.result-question.empty,.result-legend.empty{background:#e9edf2;color:#526170;border-color:#cbd3db}
+.result-question:hover{filter:brightness(.94);transform:translateY(-1px)}
+.result-question:focus-visible{outline:3px solid #41678d;outline-offset:2px}
+.question-card[id^="review-question-"]{scroll-margin-top:95px}
+.question-card[id^="review-question-"]:focus{outline:2px solid #41678d;outline-offset:2px}
+@media(max-width:540px){.result-question-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}.result-question{min-height:42px}.result-legend{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.result-question{transition:none}.result-question:hover{transform:none}}
