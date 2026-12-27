@@ -9,3 +9,6 @@ Trang kết quả hiển thị toàn bộ số câu theo thứ tự đề, phân
 ## Chạy và kiểm thử
 - Mở `dist/index.html` hoặc chạy static server từ `dist`.
 - Chạy `node test.cjs` để kiểm tra tạo đề, chấm điểm, làm lại, hết giờ và lưu trữ.
+
+## Đồng bộ tài khoản Google (nhánh tính năng)
+Xem [CLOUD_SETUP.md](CLOUD_SETUP.md) để cấu hình Supabase, Google OAuth và Netlify. Bản chưa cấu hình vẫn dùng localStorage; đăng nhập cloud chỉ được hiển thị khi build nhận cấu hình hợp lệ. Kiểm thử: `npm test`.

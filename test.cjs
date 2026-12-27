@@ -136,3 +136,11 @@ let pickerOpened=false;$('import').click=()=>{pickerOpened=true};openBackupPicke
 console.log('Backup controls passed: hidden file picker outside the button row, export and import actions retained');
 `,ctx)
 assert(fs.readFileSync('dist/style.css','utf8').includes('#import[hidden]{display:none!important}'),'file picker CSS not hidden');
+
+vm.runInContext(`
+data=blank();save();const guestBefore=localStorage.getItem(KEY);
+let uploaded=null;window.TMCloud={active:true,save:s=>{uploaded=JSON.parse(JSON.stringify(s))}};
+data.marks[BANK[0].id]=true;save();
+assertTest(!!uploaded.marks[BANK[0].id]&&localStorage.getItem(KEY)===guestBefore,'signed-in save overwrote guest data');
+window.TMCloud=null;console.log('Account and guest storage routing PASS');
+`,ctx)
