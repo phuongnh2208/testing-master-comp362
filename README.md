@@ -12,3 +12,11 @@ Trang kết quả hiển thị toàn bộ số câu theo thứ tự đề, phân
 
 ## Đồng bộ tài khoản Google (nhánh tính năng)
 Xem [CLOUD_SETUP.md](CLOUD_SETUP.md) để cấu hình Supabase, Google OAuth và Netlify. Bản chưa cấu hình vẫn dùng localStorage; đăng nhập cloud chỉ được hiển thị khi build nhận cấu hình hợp lệ. Kiểm thử: `npm test`.
+
+## Luyện câu dự đoán (nhóm D)
+60 câu tự biên soạn (10 câu/chương), chọn lọc sau khi đối chiếu nội dung trọng tâm của 155 câu quiz CST thuộc nhóm A. Câu hỏi gồm nhận biết, tình huống, so sánh và tính toán; mỗi câu có đáp án, giải thích và nhãn điểm kiến thức. Các câu là dự đoán để mở rộng ôn tập, không phải đề của giảng viên hay xác suất xuất hiện đã được kiểm chứng.
+
+Chế độ Luyện câu dự đoán cho phép chọn 5 hoặc tất cả 10 câu trong chương; lưu điểm, tiến độ, câu sai, đánh dấu và lịch sử như các chế độ khác. Nhóm D không tham gia đề hỗn hợp 70/20/10 và thi thử 60 câu. Giữ nguyên toàn bộ 515 câu gốc và ID; ngân hàng tổng là 575 câu.
+
+## Note trọng tâm
+88 nhóm kiến thức trong 6 chương, trình bày dạng từ khóa → ý cần nhớ, có tìm kiếm trong chương và nút chuyển sang luyện quiz/câu dự đoán. Các trường hợp đáp án CST có cách hiểu khác lý thuyết được đánh dấu riêng.

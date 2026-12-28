@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const elements={};const node=id=>elements[id]??=( {innerHTML:'',textContent:'',open:false,classList:{toggle(){},remove(){}},parentElement:{classList:{toggle(){}}},showModal(){this.open=true},close(){this.open=false}} )
-const stored={};let ctx={window:{scrollTo(){}},document:{getElementById:node,body:{classList:{remove(){}}}},localStorage:{getItem(k){return stored[k]},setItem(k,v){stored[k]=v}},console,setInterval(){},setTimeout(){},clearTimeout(){},Date,Math,URL,Blob};vm.createContext(ctx);vm.runInContext(fs.readFileSync('dist/bank.js','utf8'),ctx);vm.runInContext(fs.readFileSync('dist/app.js','utf8'),ctx);
+const stored={};let ctx={window:{scrollTo(){}},document:{getElementById:node,body:{classList:{remove(){}}}},localStorage:{getItem(k){return stored[k]},setItem(k,v){stored[k]=v}},console,setInterval(){},setTimeout(){},clearTimeout(){},Date,Math,URL,Blob};vm.createContext(ctx);vm.runInContext(fs.readFileSync('dist/bank.js','utf8'),ctx);vm.runInContext(fs.readFileSync('dist/predictions.js','utf8'),ctx);vm.runInContext(fs.readFileSync('dist/notes.js','utf8'),ctx);vm.runInContext(fs.readFileSync('dist/app.js','utf8'),ctx);
 const test=`
 function validate(qs,n,ch) {
  if(qs.length!==n||new Set(qs.map(q=>q.id)).size!==n)throw Error('count/unique');
@@ -38,7 +38,7 @@ const bad=JSON.parse(JSON.stringify(data));bad.active.questions[0].id="x';alert(
 const badOpt=JSON.parse(JSON.stringify(data));badOpt.active.questions[0].options[0]='<script>alert(1)</script>';rejected=false;try{readState(badOpt)}catch(e){rejected=true}assertTest(rejected,'invalid option accepted');
 const badStat=JSON.parse(JSON.stringify(data));badStat.answers[chosen.id]={total:1,correct:2,wrong:0,last:true};rejected=false;try{readState(badStat)}catch(e){rejected=true}assertTest(rejected,'invalid stats accepted');
 const altered=JSON.parse(JSON.stringify(data));altered.history[0].correct=60;assertTest(readState(altered).history[0].correct===0,'tampered score accepted');
-assertTest(BANK.length===515&&BANK.filter(q=>q.group==='A').length===155&&BANK.filter(q=>q.group==='B').length===300&&BANK.filter(q=>q.group==='C').length===60,'bank count');
+assertTest(BANK.length===575&&ORIGINAL_BANK.length===515&&BANK.filter(q=>q.group==='D').length===60&&BANK.filter(q=>q.group==='A').length===155&&BANK.filter(q=>q.group==='B').length===300&&BANK.filter(q=>q.group==='C').length===60,'bank count');
 assertTest([26,20,24,34,30,21].every((n,i)=>BANK.filter(q=>q.group==='A'&&q.chapter===i+1).length===n),'CST chapter counts');
 assertTest(BANK.every(q=>q.options.length===4&&new Set(q.options).size===4&&q.answers.length&&q.answers.every(i=>Number.isInteger(i)&&i>=0&&i<4)),'question schema');
 assertTest(BANK.every(q=>!('originalWrong' in q)),'personal flags remain');
@@ -49,7 +49,7 @@ vm.runInContext(`
 data=blank();
 for(let ch=1;ch<=6;ch++)for(let [kind,g] of Object.entries(SOURCE_MODE)){
  const total=count(ch,g);
- for(let n of [10,20,total]){
+ for(let n of [...new Set([5,10,20,total].filter(n=>n<=total))]){
   const qs=generate(ch,n,kind);
   assertTest(qs.length===n&&new Set(qs.map(q=>q.id)).size===n&&qs.every(q=>q.chapter===ch&&q.group===g),'source isolation');
   assertTest(qs.every(q=>q.answers.map(i=>q.options[i]).join('|')===BANK.find(b=>b.id===q.id).answers.map(i=>BANK.find(b=>b.id===q.id).options[i]).join('|')),'answer mapping');
@@ -73,7 +73,7 @@ for(let ch=1;ch<=6;ch++)for(let [kind,g] of Object.entries(SOURCE_MODE)){
 }
 go('teacher');assertTest($('content').innerHTML.includes('26 câu')&&$('content').innerHTML.includes('34 câu'),'quiz chapter counts not rendered');
 go('terms');assertTest($('content').innerHTML.includes('66 câu')&&$('content').innerHTML.includes('78 câu'),'term chapter counts not rendered');
-assertTest(readState(JSON.parse(JSON.stringify(data))).history.length===12,'history restoration');
+assertTest(readState(JSON.parse(JSON.stringify(data))).history.length===18,'history restoration');
 console.log('Source modes passed: all six chapters, exact source counts, answer mapping, full sets, resume, tamper detection, new/old attempts, history and chapter UI');
 `,ctx)
 
@@ -143,4 +143,35 @@ let uploaded=null;window.TMCloud={active:true,save:s=>{uploaded=JSON.parse(JSON.
 data.marks[BANK[0].id]=true;save();
 assertTest(!!uploaded.marks[BANK[0].id]&&localStorage.getItem(KEY)===guestBefore,'signed-in save overwrote guest data');
 window.TMCloud=null;console.log('Account and guest storage routing PASS');
+`,ctx)
+
+vm.runInContext(`
+data=blank();
+assertTest(ORIGINAL_BANK.length===515 && BANK.length===575,'legacy bank unchanged');
+assertTest(new Set(BANK.map(q=>q.id)).size===575,'unique ids');
+for(let ch=1;ch<=6;ch++){
+ const qs=generate(ch,10,'prediction-only');
+ assertTest(qs.length===10&&qs.every(q=>q.group==='D'&&q.chapter===ch),'prediction isolation');
+ assertTest(new Set(qs.map(q=>questionKey(q))).size===10,'prediction duplicates');
+ assertTest(qs.every(q=>!ORIGINAL_BANK.some(o=>o.group==='A'&&questionKey(o)===questionKey(q))),'teacher duplicates');
+ let short=generate(ch,5,'prediction-only');assertTest(short.length===5,'short prediction practice');
+ assertTest(generate(ch,10,'practice').every(q=>q.group!=='D'),'mixed chapter leaked predictions');
+}
+assertTest(generate(0,60,'exam').every(q=>q.group!=='D'),'exam leaked predictions');
+go('predictions');assertTest(($('content').innerHTML.split('10 câu</span>').length-1)===6,'six prediction chapter cards');
+selectChapter(1,'prediction-only');assertTest($('content').innerHTML.includes('Tất cả (10)')&&$('content').innerHTML.includes('5 câu'),'prediction counts');
+openBank(1,'D');assertTest(filteredBank().length===10&&$('content').innerHTML.includes('Câu dự đoán'),'bank filter');
+console.log('Prediction mode: 60 new questions, six chapters, 5/10 counts, source isolation, exact teacher stem comparison and bank filter passed');
+`,ctx)
+
+vm.runInContext(`
+assertTest(Object.keys(window.STUDY_NOTES).length===6,'notes chapters');
+for(let ch=1;ch<=6;ch++){
+ openNotes(ch);assertTest($('content').innerHTML.includes('Chương '+ch+' ·')&&$('content').innerHTML.includes('Luyện câu dự đoán'),'notes page');
+ assertTest(window.STUDY_NOTES[ch].rows.length>=12,'notes coverage');
+ assertTest($('note-rows').innerHTML.includes('note-caution'),'quiz caveat shown');
+}
+openNotes(4);noteQuery='bva';renderNoteRows();assertTest($('note-rows').innerHTML.includes('BVA')&&!$('note-rows').innerHTML.includes('Đoán lỗi'),'notes search');
+noteQuery='zzzzzz';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Không tìm thấy'),'notes search empty');
+console.log('Notes: six chapters, key-fact cards, quiz exceptions, search, practice links PASS');
 `,ctx)
