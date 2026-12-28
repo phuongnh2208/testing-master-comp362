@@ -175,3 +175,15 @@ openNotes(4);noteQuery='bva';renderNoteRows();assertTest($('note-rows').innerHTM
 noteQuery='zzzzzz';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Không tìm thấy'),'notes search empty');
 console.log('Notes: six chapters, key-fact cards, quiz exceptions, search, practice links PASS');
 `,ctx)
+
+vm.runInContext(`
+for(const chapter of Object.values(window.STUDY_NOTES)){
+ for(const row of chapter.rows)assertTest(Array.isArray(row.points)&&row.points.length>0,'missing note points');
+}
+openNotes(1);
+assertTest($('note-rows').innerHTML.includes('<ol class="note-points">'),'ordered principles');
+assertTest(($('note-rows').innerHTML.match(/<li>/g)||[]).length>=30,'multi-line notes');
+assertTest($('note-rows').innerHTML.includes('<strong class="note-key">Testing</strong>'),'highlighted testing keyword');
+assertTest(notePoint('<script>')==='&lt;script&gt;','escape note point');
+console.log('Note formatting: all chapters structured, ordered principles, bullet points and escaped keyword emphasis PASS');
+`,ctx)

@@ -71,3 +71,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#416
 .note-row.note-caution{background:#fff4d6}
 .note-caution .note-cue{color:#78541d}
 @media(max-width:650px){.note-row{grid-template-columns:1fr;gap:5px;padding:13px}.notes-title .actions{width:100%}.notes-title .actions .btn{flex:1}.notes-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.notes-tabs .btn{padding:10px 6px}.notes-card{padding:14px}}
+
+/* Revision notes: one fact per line, visible landmarks, aligned bullets. */
+.note-row{grid-template-columns:minmax(160px,1fr) minmax(0,3fr);padding:15px 18px;gap:24px}
+.note-answer{min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.note-single{margin:0}
+.note-points{margin:0;padding-left:1.35rem;display:grid;gap:6px}
+.note-points li{padding-left:3px}
+.note-points li::marker{color:#527999;font-weight:700}
+.note-key{font-weight:700;color:#284c68}
+.note-match{font-weight:650;color:#284c68}
+.note-arrow{color:#527999}
+.note-caution .note-points li::marker,.note-caution .note-key,.note-caution .note-match{color:#78541d}
+@media(max-width:650px){.note-row{grid-template-columns:1fr;gap:9px;padding:14px}.note-points{gap:8px}.note-answer{font-size:.95rem}}
