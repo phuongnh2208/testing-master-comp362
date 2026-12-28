@@ -187,3 +187,17 @@ assertTest($('note-rows').innerHTML.includes('<strong class="note-key">Testing</
 assertTest(notePoint('<script>')==='&lt;script&gt;','escape note point');
 console.log('Note formatting: all chapters structured, ordered principles, bullet points and escaped keyword emphasis PASS');
 `,ctx)
+
+vm.runInContext(`
+openNotes(3);
+let rolesHtml=$('note-rows').innerHTML;
+assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===2,'two review tables');
+for(const role of ['Author','Management','Review Leader','Moderator','Reviewer','Scribe','Walkthrough','Inspection'])assertTest(rolesHtml.includes(role),'missing '+role);
+noteQuery='moderator';renderNoteRows();assertTest($('note-rows').innerHTML.includes('note-compare-table')&&$('note-rows').innerHTML.includes('Moderator'),'search review tables');
+openNotes(5);rolesHtml=$('note-rows').innerHTML;
+assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===1,'management table');
+for(const role of ['Test Manager','Test Lead','Tester','Developer'])assertTest(rolesHtml.includes(role),'missing '+role);
+noteQuery='zzzzzz';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Không tìm thấy'),'comparison empty search');
+for(const ch of [1,2,4,6]){openNotes(ch);assertTest(!$('note-rows').innerHTML.includes('note-compare-table'),'other chapters unchanged')}
+console.log('Role tables: chapter 3 (two tables), chapter 5 (one table), search and other chapters PASS');
+`,ctx)

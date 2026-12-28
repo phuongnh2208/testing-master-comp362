@@ -84,3 +84,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#416
 .note-arrow{color:#527999}
 .note-caution .note-points li::marker,.note-caution .note-key,.note-caution .note-match{color:#78541d}
 @media(max-width:650px){.note-row{grid-template-columns:1fr;gap:9px;padding:14px}.note-points{gap:8px}.note-answer{font-size:.95rem}}
+
+/* Role comparison tables: real tables on wide screens, compact cards on phones. */
+.note-compare{margin-top:24px}
+.note-compare h3{margin:0 0 10px;color:#375e7c;font-size:1.06rem;line-height:1.4}
+.note-compare-wrap{border:1px solid #dbe5ed;border-radius:12px;overflow:hidden}
+.note-compare-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem;line-height:1.5}
+.note-compare-table th,.note-compare-table td{padding:13px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #dbe5ed}
+.note-compare-table thead th{background:#e1ecf6;color:#294b66;font-weight:700}
+.note-compare-table thead th:first-child{width:28%}
+.note-compare-table thead th:last-child{width:27%}
+.note-compare-table tbody th{color:#284c68;font-weight:700}
+.note-compare-table tbody tr:nth-child(even){background:#f2f6fa}
+.note-compare-table tbody tr:last-child>*{border-bottom:0}
+.note-compare-key{color:#375e7c;font-weight:650}
+.note-compare-tip{margin:9px 0 0;padding:12px 14px;background:#fff4d6;border-radius:9px;line-height:1.55;color:#72501d;font-size:.92rem}
+@media(max-width:650px){
+ .note-compare-wrap{border:0;border-radius:0;overflow:visible}
+ .note-compare-table,.note-compare-table tbody,.note-compare-table tr,.note-compare-table td,.note-compare-table tbody th{display:block;width:100%}
+ .note-compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .note-compare-table tbody tr{border:1px solid #dbe5ed;border-radius:10px;margin:0 0 9px;padding:12px}
+ .note-compare-table tbody th,.note-compare-table td{border:0;padding:0 0 7px}
+ .note-compare-table td:last-child{padding-bottom:0}
+ .note-compare-table td::before{content:attr(data-label) ': ';font-weight:600;color:#647691}
+}

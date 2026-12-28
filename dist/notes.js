@@ -435,6 +435,80 @@ window.STUDY_NOTES={
           "Với tình huống đặc tả đăng ký/đăng nhập có timeout, buffer và lưu dữ liệu thêm bản ghi, quiz chọn 1, 2, 4 (góc nhìn kỹ thuật của dev)."
         ]
       }
+    ],
+    "tables": [
+      {
+        "title": "Phân biệt các vai trò trong Review",
+        "headers": [
+          "Vai trò",
+          "Nhiệm vụ chính",
+          "Từ khóa nhận diện"
+        ],
+        "rows": [
+          [
+            "Author – Tác giả",
+            "Tạo sản phẩm công việc (tài liệu, mã nguồn) và sửa các khiếm khuyết được phát hiện.",
+            "Tạo, sửa sản phẩm"
+          ],
+          [
+            "Management – Quản lý",
+            "Quyết định tổ chức review và bố trí nguồn lực cần thiết.",
+            "Quyết định, cấp nguồn lực"
+          ],
+          [
+            "Review Leader – Trưởng nhóm review",
+            "Chịu trách nhiệm tổng thể cho review; tổ chức công việc, lựa chọn thành viên và sắp xếp thời gian.",
+            "Tổ chức, chọn thành viên"
+          ],
+          [
+            "Moderator / Facilitator – Điều phối viên",
+            "Điều hành cuộc họp review, hòa giải bất đồng và đảm bảo cuộc họp hiệu quả.",
+            "Điều hành cuộc họp, hòa giải"
+          ],
+          [
+            "Reviewer – Người đánh giá",
+            "Kiểm tra sản phẩm công việc, phát hiện và phân tích các khiếm khuyết.",
+            "Đánh giá, tìm lỗi"
+          ],
+          [
+            "Scribe / Recorder – Thư ký",
+            "Ghi lại phát hiện, vấn đề còn mở và quyết định của cuộc họp.",
+            "Ghi chép, biên bản"
+          ]
+        ],
+        "tip": "Dễ nhầm: Review Leader tổ chức toàn bộ review; Moderator điều hành cuộc họp review. Author tạo và sửa sản phẩm, Reviewer phát hiện lỗi, Scribe ghi lại kết quả."
+      },
+      {
+        "title": "Ai dẫn dắt từng loại Review?",
+        "headers": [
+          "Loại Review",
+          "Người dẫn dắt",
+          "Đặc điểm nhận diện"
+        ],
+        "rows": [
+          [
+            "Informal Review",
+            "Không bắt buộc người điều hành riêng",
+            "Ít thủ tục, có thể kiểm tra cùng đồng nghiệp."
+          ],
+          [
+            "Walkthrough",
+            "Author – Tác giả",
+            "Tác giả trình bày, chia sẻ hiểu biết, thu nhận ý kiến."
+          ],
+          [
+            "Technical Review",
+            "Thường là Moderator",
+            "Đồng nghiệp hoặc chuyên gia có năng lực kỹ thuật tham gia đánh giá."
+          ],
+          [
+            "Inspection",
+            "Moderator được đào tạo",
+            "Chính thức nhất; có quy trình, tiêu chí đầu vào/đầu ra và kết quả được tài liệu hóa."
+          ]
+        ],
+        "tip": "Quiz hay hỏi: Walkthrough → Author; Inspection → Moderator được đào tạo. Technical Review không nhất thiết yêu cầu điều phối viên đã qua đào tạo như Inspection."
+      }
     ]
   },
   "4": {
@@ -759,6 +833,39 @@ window.STUDY_NOTES={
           "Câu “không nên nói gì” về tiêu chí thoát CST chọn phương án hỏi điều chỉnh tiêu chí",
           "câu dẫn dễ gây hiểu nhầm, xem lại quiz gốc."
         ]
+      }
+    ],
+    "tables": [
+      {
+        "title": "Phân biệt các vai trò quản lý kiểm thử",
+        "headers": [
+          "Vai trò",
+          "Nhiệm vụ chính",
+          "Từ khóa nhận diện"
+        ],
+        "rows": [
+          [
+            "Test Manager – Quản lý kiểm thử",
+            "Lập kế hoạch, quản lý nguồn lực, giám sát, kiểm soát và báo cáo toàn bộ quá trình kiểm thử.",
+            "Kế hoạch, nguồn lực, giám sát, kiểm soát"
+          ],
+          [
+            "Test Leader / Test Lead – Trưởng nhóm kiểm thử",
+            "Dẫn dắt nhóm tester, phân công công việc và theo dõi tiến độ thực hiện hằng ngày.",
+            "Dẫn dắt nhóm, phân công, theo dõi"
+          ],
+          [
+            "Tester – Kiểm thử viên",
+            "Phân tích yêu cầu, thiết kế/triển khai test case, thực thi, ghi nhận kết quả và báo cáo lỗi.",
+            "Thiết kế test case, chạy test, báo lỗi"
+          ],
+          [
+            "Developer – Lập trình viên",
+            "Phát triển phần mềm, tìm nguyên nhân và sửa lỗi; có thể thực hiện kiểm thử thành phần.",
+            "Viết mã, gỡ lỗi, sửa lỗi"
+          ]
+        ],
+        "tip": "Test Manager quản lý quá trình kiểm thử; Test Lead dẫn dắt công việc của nhóm. Hai vai trò có thể kiêm nhiệm tùy tổ chức. Test Lead khác Review Leader và Moderator của chương 3."
       }
     ]
   },
