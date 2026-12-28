@@ -20,3 +20,6 @@ Chế độ Luyện câu dự đoán cho phép chọn 5 hoặc tất cả 10 câ
 
 ## Note trọng tâm
 88 nhóm kiến thức trong 6 chương, trình bày dạng từ khóa → ý cần nhớ, có tìm kiếm trong chương và nút chuyển sang luyện quiz/câu dự đoán. Các trường hợp đáp án CST có cách hiểu khác lý thuyết được đánh dấu riêng.
+
+## Thi thử chỉ quiz + thuật ngữ
+Trong Thi thử tổng hợp, chọn đề 60 câu/60 phút chỉ gồm 42 câu quiz cô giao (A) và 18 câu thuật ngữ (B), không có giáo trình (C) hay dự đoán (D). Đề hỗn hợp gốc 70/20/10 vẫn giữ nguyên. Hai chế độ lưu lịch sử, làm lại đề, tạo đề mới và thống kê độc lập theo loại đề; cùng dùng hệ thống đồng bộ hiện tại.

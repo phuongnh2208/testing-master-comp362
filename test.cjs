@@ -215,3 +215,36 @@ openNotes(2);noteQuery='bottom-up';renderNoteRows();assertTest($('note-rows').in
 openNotes(6);noteQuery='keyword-driven';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Data-driven – Keyword-driven'),'search chapter 6 table');
 console.log('Comparison tables: all 39 tables across six chapters, original roles, row schema, jump menu and search PASS');
 `,ctx)
+
+vm.runInContext(`
+{
+data=blank();
+go('exam');
+assertTest($('content').innerHTML.includes('Thi chỉ quiz + thuật ngữ')&&$('content').innerHTML.includes('Đề thi hỗn hợp gốc'),'both exam choices');
+assertTest($('content').innerHTML.includes('<strong>18</strong>'),'70/30 count shown');
+for(let i=0;i<150;i++){
+ const qs=generate(0,60,'exam-ab');
+ assertTest(qs.length===60&&matchesQuota(qs,QUIZ_TERMS_PERCENT)&&qs.every(q=>['A','B'].includes(q.group)),'AB quota');
+ assertTest(new Set(qs.map(questionKey)).size===60&&new Set(qs.map(q=>q.chapter)).size===6,'AB uniqueness, coverage');
+ for(const q of qs){const orig=BANK.find(x=>x.id===q.id);assertTest(q.answers.every(j=>orig.answers.some(k=>orig.options[k]===q.options[j])),'AB answer mapping')}
+ data.recent['exam-ab:0:60']=qs.map(q=>q.id);
+}
+start('exam-ab',0,60);
+assertTest(data.active.deadline&&data.active.label.includes('Quiz + Thuật ngữ'),'timed AB session');
+assertTest($('content').innerHTML.includes('id="clock"')&&!$('content').innerHTML.includes('Kiểm tra đáp án'),'no instant feedback');
+const first=data.active.questions[0];choose(first.answers[0]);checkAnswer();assertTest(!data.active.checked[first.id],'AB check blocked');
+let restored=readState(JSON.parse(JSON.stringify(data)));
+assertTest(restored.active.kind==='exam-ab'&&restored.active.deadline===restored.active.start+3600000&&restored.recent['exam-ab:0:60'].length===60,'AB restore');
+for(const group of ['C','D']){
+ const bad=JSON.parse(JSON.stringify(data));bad.active.questions[0]=questionCopy(BANK.find(q=>q.group===group));let rejected=false;try{readState(bad)}catch(e){rejected=true}assertTest(rejected,'invalid source accepted');
+}
+finish();assertTest(result.kind==='exam-ab'&&stats().exams.length===1,'AB history/stats');
+assertTest(readState(JSON.parse(JSON.stringify(data))).history[0].kind==='exam-ab','AB completed restore');
+const snapshot=JSON.stringify(result.questions);retryOld();assertTest(JSON.stringify(data.active.questions)===snapshot&&data.active.deadline,'AB exact retry');
+data.active.deadline=Date.now()-10;tick();assertTest(data.active===null&&result.auto,'AB auto submit');
+const oldAB=result.questions.map(q=>q.id);newFromResult();assertTest(data.active.kind==='exam-ab'&&matchesQuota(data.active.questions,QUIZ_TERMS_PERCENT)&&data.active.questions.some(q=>!oldAB.includes(q.id)),'AB new attempt');
+data.active=null;start('exam',0,60);assertTest(matchesQuota(data.active.questions,MIX_PERCENT)&&data.active.questions.every(q=>q.group!=='D'),'original unchanged');
+assertTest(readState(JSON.parse(JSON.stringify(data))).history.length===2,'old and new storage coexist');
+console.log('AB exam: 150 generated exams, exact 42/18, all chapters, timer, no feedback, restoration, invalid sources, history, retry, new exam and old mode PASS');
+}
+`,ctx)
