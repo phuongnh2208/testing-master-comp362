@@ -69,13 +69,16 @@ function noteAnswer(row){
  return '<'+tag+' class="note-points">'+points.map(p=>'<li>'+notePoint(p)+'</li>').join('')+'</'+tag+'>'
 }
 function noteComparisonTables(chapter,query){
- return (chapter.tables||[]).map(t=>{
+ const links=[];const html=(chapter.tables||[]).map((t,index)=>{
   const titleMatches=normalize(t.title+' '+t.headers.join(' ')+' '+t.tip).includes(query);
   const rows=t.rows.filter(row=>titleMatches||normalize(row.join(' ')).includes(query));
   if(!rows.length)return '';
-  return '<section class="note-compare"><h3>'+esc(t.title)+'</h3><div class="note-compare-wrap"><table class="note-compare-table" aria-label="'+esc(t.title)+'"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i===0?'<th scope="row">'+esc(cell)+'</th>':'<td data-label="'+esc(t.headers[i])+'"'+(i===2?' class="note-compare-key"':'')+'>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note-compare-tip"><strong>Mẹo chọn đáp án:</strong> '+esc(t.tip)+'</p></section>'
- }).join('')
+  links.push('<option value="note-table-'+index+'">'+esc(t.title)+'</option>');
+  return '<section class="note-compare" id="note-table-'+index+'"><h3>'+esc(t.title)+'</h3><div class="note-compare-wrap"><table class="note-compare-table" aria-label="'+esc(t.title)+'"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i===0?'<th scope="row">'+esc(cell)+'</th>':'<td data-label="'+esc(t.headers[i])+'"'+(i===2?' class="note-compare-key"':'')+'>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note-compare-tip"><strong>Mẹo chọn đáp án:</strong> '+esc(t.tip)+'</p></section>'
+ }).join('');
+ return links.length?'<div class="note-compare-jump"><label for="note-table-jump"><strong>Bảng so sánh ('+links.length+')</strong></label><select id="note-table-jump" onchange="jumpToNoteTable(this)"><option value="">Đi tới chủ đề…</option>'+links.join('')+'</select></div>'+html:''
 }
+function jumpToNoteTable(select){if(select.value)document.getElementById(select.value)?.scrollIntoView({block:'start',behavior:'smooth'});select.value=''}
 function renderNoteRows(){const chapter=window.STUDY_NOTES?.[noteChapter];if(!chapter)return;const query=normalize(noteQuery).trim(),tables=noteComparisonTables(chapter,query),rows=chapter.rows.filter(r=>normalize(r.cue+' '+r.answer+' '+(r.points||[]).join(' ')).includes(query));const notes=rows.length?'<div class="notes-list">'+rows.map(r=>'<div class="note-row '+(r.caution?'note-caution':'')+'"><div class="note-cue">'+esc(r.cue)+'</div><div class="note-answer">'+noteAnswer(r)+'</div></div>').join('')+'</div>':'';$('note-rows').innerHTML=tables+notes||'<p class="sub section">Không tìm thấy từ khóa trong chương này.</p>'}
 function selectChapter(ch,kind='practice'){cfg={chapter:ch,kind,count:Math.min(20,SOURCE_MODE[kind]?count(ch,SOURCE_MODE[kind]):20)};go('config')}
 function available(ch,n){return groups().every((g,i)=>count(ch,g)>=quota(n,i))}

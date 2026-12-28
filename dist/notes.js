@@ -161,6 +161,239 @@ window.STUDY_NOTES={
           "về lý thuyết kiểm thử phát hiện, gỡ lỗi mới sửa."
         ]
       }
+    ],
+    "tables": [
+      {
+        "title": "Testing, Debugging, QA và QC",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Testing – Kiểm thử",
+            "Đánh giá chất lượng, phát hiện lỗi, giảm rủi ro.",
+            "Phát hiện, đánh giá"
+          ],
+          [
+            "Debugging – Gỡ lỗi",
+            "Tìm nguyên nhân, phân tích và sửa khiếm khuyết.",
+            "Tìm nguyên nhân, sửa"
+          ],
+          [
+            "QA – Quality Assurance",
+            "Định hướng quy trình, cố gắng phòng ngừa lỗi.",
+            "Quy trình, phòng ngừa"
+          ],
+          [
+            "QC – Quality Control",
+            "Định hướng sản phẩm, kiểm tra chất lượng đầu ra; testing thuộc QC.",
+            "Sản phẩm, phát hiện"
+          ]
+        ],
+        "tip": "Nếu đề hỏi phát hiện vấn đề → Testing; tìm nguyên nhân và sửa → Debugging; phòng ngừa qua quy trình → QA."
+      },
+      {
+        "title": "Error – Defect – Failure – Root cause",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Error (Mistake)",
+            "Sai sót của con người khi hiểu, thiết kế hoặc viết mã.",
+            "Con người làm sai"
+          ],
+          [
+            "Defect / Fault (Bug)",
+            "Khiếm khuyết trong sản phẩm công việc.",
+            "Mã/tài liệu sai"
+          ],
+          [
+            "Failure",
+            "Hành vi thực tế của hệ thống không đúng khi chạy.",
+            "Kết quả thực tế sai"
+          ],
+          [
+            "Root cause",
+            "Nguyên nhân gốc dẫn đến vấn đề.",
+            "Vì sao lỗi xuất hiện?"
+          ]
+        ],
+        "tip": "Sai sót của con người có thể tạo defect; khi thực thi defect có thể gây failure."
+      },
+      {
+        "title": "Verification – Validation",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Verification (Xác minh)",
+            "Đối chiếu với yêu cầu đã quy định.",
+            "Đúng đặc tả?"
+          ],
+          [
+            "Validation (Xác nhận)",
+            "Đánh giá đáp ứng nhu cầu và mục đích sử dụng.",
+            "Đúng nhu cầu thực tế?"
+          ]
+        ],
+        "tip": "Verification = làm sản phẩm đúng đặc tả; Validation = làm đúng sản phẩm người dùng cần."
+      },
+      {
+        "title": "Bảy nguyên lý kiểm thử – nhận diện tình huống",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Testing shows presence of defects",
+            "Có thể chứng minh sự tồn tại lỗi, không chứng minh không còn lỗi.",
+            "Không chứng minh hết lỗi"
+          ],
+          [
+            "Exhaustive testing is impossible",
+            "Không thể kiểm tra mọi đầu vào, đường đi và tình huống.",
+            "Vô hạn tổ hợp"
+          ],
+          [
+            "Early testing",
+            "Phát hiện sớm để giảm chi phí sửa và làm lại.",
+            "Bắt đầu từ yêu cầu"
+          ],
+          [
+            "Defect clustering",
+            "Một số ít thành phần chứa nhiều khiếm khuyết.",
+            "Lỗi tập trung"
+          ],
+          [
+            "Pesticide paradox",
+            "Lặp mãi bộ test không đổi thì ít phát hiện lỗi mới.",
+            "Bộ test cũ"
+          ],
+          [
+            "Context-dependent testing",
+            "Cách kiểm thử phụ thuộc mục đích, loại hệ thống và rủi ro.",
+            "Khác bối cảnh"
+          ],
+          [
+            "Absence-of-errors fallacy",
+            "Không lỗi nhưng không đáp ứng nhu cầu vẫn thất bại.",
+            "Đúng đặc tả, không hữu ích"
+          ]
+        ],
+        "tip": "Chọn nguyên lý khớp dấu hiệu trong câu, không chọn theo từ 'lỗi' chung chung."
+      },
+      {
+        "title": "Phân biệt sản phẩm kiểm thử (Testware)",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Test basis",
+            "Tài liệu/căn cứ để xây dựng kiểm thử.",
+            "Yêu cầu, thiết kế"
+          ],
+          [
+            "Test object",
+            "Sản phẩm hoặc thành phần được kiểm thử.",
+            "Kiểm cái gì?"
+          ],
+          [
+            "Test objective",
+            "Mục tiêu cần đạt khi kiểm thử.",
+            "Vì sao kiểm?"
+          ],
+          [
+            "Test condition",
+            "Khía cạnh có thể kiểm chứng, được xác định từ basis.",
+            "Điều gì cần kiểm?"
+          ],
+          [
+            "Test case",
+            "Điều kiện, đầu vào, hành động và kết quả mong đợi.",
+            "Một ca kiểm thử"
+          ],
+          [
+            "Test suite",
+            "Tập hợp nhiều test case.",
+            "Bộ ca"
+          ],
+          [
+            "Test procedure",
+            "Thứ tự và cách thực hiện các ca kiểm thử.",
+            "Chuỗi thực hiện"
+          ],
+          [
+            "Test oracle",
+            "Căn cứ xác định kết quả mong đợi/đúng.",
+            "Biết đúng nhờ đâu?"
+          ],
+          [
+            "Testware",
+            "Sản phẩm công việc dùng hỗ trợ kiểm thử.",
+            "Toàn bộ tài liệu, dữ liệu, ca…"
+          ]
+        ],
+        "tip": "Basis là nguồn đầu vào; condition là điều cần kiểm; case là cách kiểm cụ thể; oracle xác định kết quả đúng."
+      },
+      {
+        "title": "Hoạt động kiểm thử và đầu ra",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Test planning",
+            "Xác định mục tiêu, phạm vi, cách tiếp cận, nguồn lực.",
+            "Kế hoạch"
+          ],
+          [
+            "Monitoring / Control",
+            "Theo dõi thực tế và điều chỉnh theo kế hoạch.",
+            "Báo tiến độ, điều chỉnh"
+          ],
+          [
+            "Test analysis",
+            "Phân tích test basis để xác định test condition.",
+            "Điều kiện kiểm thử"
+          ],
+          [
+            "Test design",
+            "Thiết kế test case và dữ liệu cần thiết.",
+            "Ca kiểm thử"
+          ],
+          [
+            "Test implementation",
+            "Chuẩn bị môi trường, dữ liệu, bộ ca và thứ tự chạy.",
+            "Test procedure, lịch chạy"
+          ],
+          [
+            "Test execution",
+            "Thực thi, so sánh kết quả, ghi log và báo cáo lỗi.",
+            "Chạy ca, ghi kết quả"
+          ],
+          [
+            "Test completion",
+            "Tổng kết kết quả, lưu testware và bài học.",
+            "Báo cáo cuối"
+          ]
+        ],
+        "tip": "Analysis trả lời kiểm gì; design trả lời kiểm như thế nào; implementation chuẩn bị chạy; execution thực sự chạy."
+      }
     ]
   },
   "2": {
@@ -305,6 +538,245 @@ window.STUDY_NOTES={
           "“toàn hệ thống” → System",
           "“chưa thay đổi nhưng ảnh hưởng” → Regression."
         ]
+      }
+    ],
+    "tables": [
+      {
+        "title": "Bốn cấp độ kiểm thử",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Component / Unit",
+            "Kiểm tra đơn vị riêng lẻ như hàm, lớp, module.",
+            "Đơn vị độc lập"
+          ],
+          [
+            "Integration",
+            "Kiểm tra giao tiếp và giao diện giữa thành phần hoặc hệ thống.",
+            "Tương tác, API"
+          ],
+          [
+            "System",
+            "Kiểm tra hệ thống hoàn chỉnh theo yêu cầu.",
+            "Toàn hệ thống"
+          ],
+          [
+            "Acceptance",
+            "Đánh giá mức đáp ứng nhu cầu kinh doanh và sự sẵn sàng sử dụng.",
+            "Khách hàng, người dùng"
+          ]
+        ],
+        "tip": "Hàm độc lập → Component; tương tác thành phần → Integration; toàn hệ thống → System; người dùng/nghiệp vụ → Acceptance."
+      },
+      {
+        "title": "Các hình thức Acceptance Testing",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "User Acceptance (UAT)",
+            "Người dùng dự kiến hoặc đại diện kiểm chứng nhu cầu nghiệp vụ.",
+            "Quy trình kinh doanh"
+          ],
+          [
+            "Operational Acceptance (OAT)",
+            "Quản trị viên, vận hành đánh giá khả năng triển khai, sao lưu, khôi phục.",
+            "Vận hành, backup, restore"
+          ],
+          [
+            "Contractual / Regulatory Acceptance",
+            "Đánh giá tuân thủ hợp đồng hoặc quy định.",
+            "Điều khoản, luật"
+          ],
+          [
+            "Alpha",
+            "Thử tại môi trường do tổ chức phát triển kiểm soát, thường bởi người ngoài nhóm phát triển.",
+            "Môi trường của nhà phát triển"
+          ],
+          [
+            "Beta",
+            "Người dùng thử trong môi trường thực tế của họ.",
+            "Môi trường người dùng"
+          ]
+        ],
+        "tip": "Vận hành hỏi sao lưu/khôi phục; alpha và beta khác nhau chủ yếu ở môi trường thử."
+      },
+      {
+        "title": "Functional và Non-functional testing",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Functional",
+            "Kiểm chức năng có làm đúng yêu cầu nghiệp vụ không.",
+            "Tính năng, tính toán"
+          ],
+          [
+            "Performance",
+            "Tốc độ, thời gian phản hồi, thông lượng và tải.",
+            "Nhanh, tải"
+          ],
+          [
+            "Reliability",
+            "Khả năng hoạt động ổn định, chịu lỗi và phục hồi.",
+            "Ổn định, khôi phục"
+          ],
+          [
+            "Usability",
+            "Mức dễ sử dụng và học cách sử dụng.",
+            "Dễ dùng"
+          ],
+          [
+            "Security",
+            "Bảo vệ tài sản, dữ liệu và kiểm soát truy cập.",
+            "Phân quyền, bảo mật"
+          ],
+          [
+            "Compatibility",
+            "Khả năng tương thích với nền tảng hoặc hệ thống khác.",
+            "Trình duyệt, nền tảng"
+          ]
+        ],
+        "tip": "Làm đúng nghiệp vụ là chức năng; chất lượng cách thực hiện là phi chức năng."
+      },
+      {
+        "title": "Confirmation – Regression – Maintenance testing",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Confirmation (Re-testing)",
+            "Chạy lại kiểm thử thất bại trước đó để xác nhận bản sửa.",
+            "Lỗi cũ đã hết?"
+          ],
+          [
+            "Regression",
+            "Kiểm thử để phát hiện hệ quả ngoài ý muốn của thay đổi.",
+            "Vùng khác bị ảnh hưởng?"
+          ],
+          [
+            "Maintenance testing",
+            "Kiểm thử hệ thống đang vận hành khi sửa, chuyển đổi hoặc ngừng sử dụng.",
+            "Sản phẩm đang dùng, thay đổi"
+          ]
+        ],
+        "tip": "Sau sửa lỗi, confirmation kiểm đúng lỗi cũ; regression tìm tác dụng phụ ở nơi khác."
+      },
+      {
+        "title": "Mô hình phát triển và cách tiếp cận test-first",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Sequential (Waterfall)",
+            "Các giai đoạn lần lượt theo trình tự.",
+            "Tuần tự"
+          ],
+          [
+            "V-model",
+            "Hoạt động kiểm thử tương ứng với hoạt động phát triển; chuẩn bị kiểm thử sớm.",
+            "Hai nhánh tương ứng"
+          ],
+          [
+            "Iterative / Incremental",
+            "Các vòng lặp cải tiến và/hoặc cung cấp thêm phần sản phẩm.",
+            "Lặp, tăng trưởng"
+          ],
+          [
+            "TDD",
+            "Viết test thất bại, viết mã đủ đạt, refactor.",
+            "Red – Green – Refactor"
+          ],
+          [
+            "ATDD",
+            "Nghiệp vụ, dev và tester thống nhất ví dụ chấp nhận trước mã.",
+            "Acceptance trước"
+          ],
+          [
+            "BDD",
+            "Mô tả hành vi mong đợi bằng ví dụ có ngôn ngữ chung.",
+            "Given – When – Then"
+          ]
+        ],
+        "tip": "TDD dùng unit test trước mã; ATDD thống nhất tiêu chí chấp nhận; BDD mô tả hành vi."
+      },
+      {
+        "title": "Top-down – Bottom-up – Stub – Driver",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Top-down",
+            "Tích hợp từ cấp cao xuống cấp thấp; thường dùng stub cho phần thấp chưa có.",
+            "Từ trên xuống, Stub"
+          ],
+          [
+            "Bottom-up",
+            "Tích hợp từ cấp thấp lên cấp cao; thường dùng driver thay phần gọi phía trên.",
+            "Từ dưới lên, Driver"
+          ],
+          [
+            "Stub",
+            "Giả lập thành phần được gọi, trả kết quả cho thành phần đang kiểm.",
+            "Callee, được gọi"
+          ],
+          [
+            "Driver",
+            "Gọi thành phần đang kiểm và truyền đầu vào.",
+            "Caller, gọi"
+          ]
+        ],
+        "tip": "Stub thay thành phần được gọi; driver thay thành phần thực hiện lời gọi."
+      },
+      {
+        "title": "Các dạng thay đổi trong bảo trì",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Modification",
+            "Vá lỗi, cải tiến, nâng cấp thành phần/COTS.",
+            "Sửa, nâng cấp"
+          ],
+          [
+            "Migration",
+            "Chuyển hệ điều hành, nền tảng hoặc dữ liệu.",
+            "Chuyển đổi"
+          ],
+          [
+            "Retirement",
+            "Ngừng hệ thống, kiểm lưu trữ và khả năng truy xuất dữ liệu.",
+            "Ngừng sử dụng"
+          ],
+          [
+            "Impact analysis",
+            "Xác định phần có thể bị ảnh hưởng bởi thay đổi trước khi chọn phạm vi test.",
+            "Vùng ảnh hưởng"
+          ]
+        ],
+        "tip": "Modification sửa/nâng cấp; Migration chuyển môi trường; Retirement ngừng sử dụng; Impact analysis khoanh vùng ảnh hưởng."
       }
     ]
   },
@@ -508,6 +980,109 @@ window.STUDY_NOTES={
           ]
         ],
         "tip": "Quiz hay hỏi: Walkthrough → Author; Inspection → Moderator được đào tạo. Technical Review không nhất thiết yêu cầu điều phối viên đã qua đào tạo như Inspection."
+      },
+      {
+        "title": "Static – Dynamic – Review – Static analysis",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Static testing",
+            "Đánh giá sản phẩm công việc không thực thi chương trình.",
+            "Không chạy"
+          ],
+          [
+            "Dynamic testing",
+            "Thực thi phần mềm, quan sát hành vi và kết quả.",
+            "Chạy chương trình"
+          ],
+          [
+            "Review",
+            "Người xem xét tài liệu/mã để phát hiện vấn đề.",
+            "Đánh giá thủ công"
+          ],
+          [
+            "Static analysis",
+            "Phân tích cấu trúc mã hoặc sản phẩm công việc bằng công cụ.",
+            "Mã chết, biến chưa gán"
+          ]
+        ],
+        "tip": "Không chạy chương trình → Static; chạy → Dynamic; người xem xét → Review; công cụ phân tích mã → Static analysis."
+      },
+      {
+        "title": "Kỹ thuật Review – cách chọn theo dấu hiệu",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Ad-hoc",
+            "Đánh giá tự do dựa kinh nghiệm, ít hướng dẫn.",
+            "Tự do"
+          ],
+          [
+            "Checklist-based",
+            "Đánh giá dựa danh sách câu hỏi/vấn đề cần xem.",
+            "Danh sách"
+          ],
+          [
+            "Scenario-based",
+            "Đi theo một kịch bản hoặc tình huống cụ thể.",
+            "Kịch bản"
+          ],
+          [
+            "Role-based",
+            "Đánh giá từ trách nhiệm/vai trò được chỉ định.",
+            "Vai trò"
+          ],
+          [
+            "Perspective-based",
+            "Đọc sản phẩm theo góc nhìn và nhu cầu của một bên liên quan, có thể tạo sản phẩm dẫn xuất.",
+            "Góc nhìn cụ thể"
+          ]
+        ],
+        "tip": "Checklist dùng danh sách; scenario đi theo kịch bản; role nhìn theo vai trò; perspective đặt mình vào góc nhìn cụ thể."
+      },
+      {
+        "title": "Các bước trong quy trình Review",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Planning",
+            "Xác định mục tiêu, phạm vi, loại review và nguồn lực.",
+            "Lập kế hoạch"
+          ],
+          [
+            "Initiate review",
+            "Phân phối sản phẩm, giải thích mục tiêu và cung cấp tài liệu.",
+            "Chuẩn bị, phân phối"
+          ],
+          [
+            "Individual review",
+            "Từng reviewer xem xét và ghi vấn đề.",
+            "Đọc riêng"
+          ],
+          [
+            "Issue communication & analysis",
+            "Trao đổi, phân tích và quyết định cách xử lý phát hiện.",
+            "Thảo luận, phân tích"
+          ],
+          [
+            "Fixing & reporting",
+            "Sửa khiếm khuyết, ghi kết quả, xác định tình trạng review.",
+            "Sửa, tổng kết"
+          ]
+        ],
+        "tip": "Individual review là tự đọc; issue communication là chia sẻ và phân tích; fixing là sửa và báo cáo."
       }
     ]
   },
@@ -667,6 +1242,189 @@ window.STUDY_NOTES={
           "Nếu đúng câu CST, nhớ đáp án đã lưu",
           "không khái quát cho mọi đề."
         ]
+      }
+    ],
+    "tables": [
+      {
+        "title": "Hộp đen – Hộp trắng – Dựa trên kinh nghiệm",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Black-box",
+            "Thiết kế từ đặc tả/hành vi bên ngoài.",
+            "Đặc tả, đầu vào/đầu ra"
+          ],
+          [
+            "White-box",
+            "Thiết kế từ cấu trúc, logic hoặc luồng điều khiển bên trong.",
+            "Mã, câu lệnh, nhánh"
+          ],
+          [
+            "Experience-based",
+            "Dựa kinh nghiệm, hiểu biết và trực giác người kiểm thử.",
+            "Lỗi từng gặp"
+          ]
+        ],
+        "tip": "Không cần mã → Black-box; cấu trúc mã → White-box; kiến thức và lỗi từng gặp → Experience-based."
+      },
+      {
+        "title": "Phân biệt kỹ thuật hộp đen",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Equivalence Partitioning (EP)",
+            "Chia miền hợp lệ/không hợp lệ, chọn đại diện mỗi lớp.",
+            "Lớp tương đương"
+          ],
+          [
+            "Boundary Value Analysis (BVA)",
+            "Chọn giá trị ở biên và lân cận ranh giới.",
+            "Min, max, sát biên"
+          ],
+          [
+            "Decision Table",
+            "Mỗi quy tắc khả thi kết hợp điều kiện và hành động.",
+            "Tổ hợp quy tắc"
+          ],
+          [
+            "State Transition",
+            "Kiểm trạng thái, sự kiện, chuyển tiếp hợp lệ/không hợp lệ.",
+            "Lịch sử, trạng thái trước"
+          ],
+          [
+            "Use Case",
+            "Kiểm luồng nghiệp vụ chính, thay thế và ngoại lệ.",
+            "Tương tác người dùng–hệ thống"
+          ]
+        ],
+        "tip": "EP chọn đại diện lớp; BVA chọn sát biên; decision table kết hợp điều kiện; state transition phụ thuộc trạng thái; use case theo luồng nghiệp vụ."
+      },
+      {
+        "title": "BVA hai giá trị – ba giá trị và nhiều biến",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "2-value BVA",
+            "Với miền nguyên hợp lệ [a,b], kiểm a−1, a, b, b+1 (loại trùng).",
+            "Mỗi biên 2 giá trị"
+          ],
+          [
+            "3-value BVA",
+            "Kiểm a−1, a, a+1, b−1, b, b+1 (loại trùng).",
+            "Mỗi biên 3 giá trị"
+          ],
+          [
+            "Normal BVA (n biến)",
+            "Mỗi lần thay một biến, với 5 giá trị gồm nominal; tổng 4n+1.",
+            "4n+1"
+          ],
+          [
+            "Robust BVA (n biến)",
+            "Thêm giá trị ngay ngoài miền hợp lệ; mỗi lần thay một biến.",
+            "6n+1"
+          ],
+          [
+            "Worst-case BVA",
+            "Lấy mọi tổ hợp 5 giá trị mỗi biến.",
+            "5^n"
+          ],
+          [
+            "Robust worst-case",
+            "Lấy mọi tổ hợp 7 giá trị mỗi biến.",
+            "7^n"
+          ]
+        ],
+        "tip": "Các công thức nhiều biến theo giả thiết BVA cổ điển; không dùng thay thế cách đếm 2-value/3-value trên từng biên."
+      },
+      {
+        "title": "Statement – Decision – Condition – Path coverage",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Statement coverage",
+            "Câu lệnh khác nhau đã thực thi / tổng câu lệnh thực thi được × 100%.",
+            "Số câu lệnh"
+          ],
+          [
+            "Decision coverage",
+            "Kết quả quyết định đã thực thi / tổng kết quả quyết định × 100%.",
+            "True/False của quyết định"
+          ],
+          [
+            "Condition coverage",
+            "Mỗi điều kiện nguyên tử nhận true và false; tỷ lệ kết quả điều kiện đã đạt.",
+            "Điều kiện con"
+          ],
+          [
+            "Path coverage",
+            "Các đường đi đã thực thi / tập đường đi xác định.",
+            "Đường đi hoàn chỉnh"
+          ]
+        ],
+        "tip": "100% decision thường kéo theo statement với cấu trúc khả thi thông thường; ngược lại không đảm bảo. Phủ điều kiện không đồng nghĩa phủ mọi tổ hợp."
+      },
+      {
+        "title": "Error guessing – Exploratory – Checklist",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Error Guessing",
+            "Dự đoán lỗi dựa vào lỗi hay gặp, kinh nghiệm.",
+            "Đoán lỗi"
+          ],
+          [
+            "Exploratory Testing",
+            "Học, thiết kế và chạy test trong cùng quá trình; có thể theo charter.",
+            "Khám phá đồng thời"
+          ],
+          [
+            "Checklist-based Testing",
+            "Thực hiện kiểm thử theo danh sách điểm cần kiểm.",
+            "Danh sách"
+          ]
+        ],
+        "tip": "Khám phá = học, thiết kế và thực thi đồng thời; không phải kiểm thử ngẫu nhiên vô mục đích."
+      },
+      {
+        "title": "Các kỹ thuật kiểm thử cấu trúc khác",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Loop testing",
+            "Kiểm 0, 1, nhiều lần lặp và giá trị biên theo đặc tả.",
+            "Số lần lặp"
+          ],
+          [
+            "Data-flow testing",
+            "Kiểm luồng định nghĩa và sử dụng biến.",
+            "Chưa khởi tạo, dùng sai biến"
+          ]
+        ],
+        "tip": "Loop kiểm số lần lặp; data-flow kiểm điểm định nghĩa và sử dụng biến."
       }
     ]
   },
@@ -866,6 +1624,243 @@ window.STUDY_NOTES={
           ]
         ],
         "tip": "Test Manager quản lý quá trình kiểm thử; Test Lead dẫn dắt công việc của nhóm. Hai vai trò có thể kiêm nhiệm tùy tổ chức. Test Lead khác Review Leader và Moderator của chương 3."
+      },
+      {
+        "title": "Test strategy – Test approach – Test plan và tài liệu",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Test strategy",
+            "Định hướng, nguyên tắc kiểm thử tổng thể của tổ chức.",
+            "Chiến lược"
+          ],
+          [
+            "Test approach",
+            "Cách tiếp cận kiểm thử được chọn cho dự án.",
+            "Áp dụng cụ thể"
+          ],
+          [
+            "Test plan",
+            "Mục tiêu, phạm vi, lịch, nguồn lực, tiêu chí và rủi ro.",
+            "Kế hoạch thực hiện"
+          ],
+          [
+            "Test design specification",
+            "Xác định thiết kế và các ca kiểm thử cấp cao.",
+            "Thiết kế ca"
+          ],
+          [
+            "Test procedure specification",
+            "Mô tả trình tự thực hiện kiểm thử.",
+            "Thứ tự chạy"
+          ]
+        ],
+        "tip": "Strategy là định hướng cấp tổ chức; approach là áp dụng cho dự án; plan là kế hoạch triển khai."
+      },
+      {
+        "title": "Entry – Exit, Monitoring – Control",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Entry criteria",
+            "Điều kiện phải đáp ứng để bắt đầu hoạt động kiểm thử.",
+            "Build, môi trường sẵn sàng"
+          ],
+          [
+            "Exit criteria",
+            "Điều kiện kết thúc hoạt động kiểm thử.",
+            "Đạt coverage, lỗi còn lại"
+          ],
+          [
+            "Test monitoring",
+            "Thu thập chỉ số, so sánh thực tế với kế hoạch.",
+            "Theo dõi"
+          ],
+          [
+            "Test control",
+            "Hành động điều chỉnh phạm vi, lịch hoặc nguồn lực.",
+            "Điều chỉnh"
+          ]
+        ],
+        "tip": "Entry trước bắt đầu; Exit trước kết thúc; Monitoring phát hiện sai lệch; Control tác động để điều chỉnh."
+      },
+      {
+        "title": "Progress report – Summary report và chỉ số",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Progress report",
+            "Tình hình đang thực hiện, ca chạy/đạt/sai, vấn đề cản trở.",
+            "Trong quá trình"
+          ],
+          [
+            "Summary report",
+            "Kết quả cuối đợt, exit criteria, sai lệch, rủi ro và bài học.",
+            "Kết thúc"
+          ],
+          [
+            "Tỷ lệ thực thi",
+            "Số ca đã chạy / tổng ca kế hoạch × 100%.",
+            "Đã chạy / kế hoạch"
+          ],
+          [
+            "Tỷ lệ pass",
+            "Số ca đạt / số ca đã chạy × 100%.",
+            "Đạt / đã chạy"
+          ],
+          [
+            "Tỷ lệ fail",
+            "Số ca thất bại / số ca đã chạy × 100%.",
+            "Fail / đã chạy"
+          ]
+        ],
+        "tip": "Tỷ lệ thực thi lấy tổng kế hoạch làm mẫu số; pass/fail lấy số ca đã thực thi làm mẫu số."
+      },
+      {
+        "title": "Product risk – Project risk – Residual risk",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Product risk",
+            "Nguy cơ ảnh hưởng chất lượng sản phẩm, như mất dữ liệu, tính tiền sai.",
+            "Chất lượng sản phẩm"
+          ],
+          [
+            "Project risk",
+            "Nguy cơ ảnh hưởng tiến độ, chi phí, nguồn lực dự án.",
+            "Trễ, thiếu người/công cụ"
+          ],
+          [
+            "Risk level",
+            "Đánh giá dựa trên xác suất xảy ra và mức tác động.",
+            "Likelihood × Impact (nếu đề dùng tích)"
+          ],
+          [
+            "Residual risk",
+            "Rủi ro còn lại sau biện pháp giảm thiểu.",
+            "Rủi ro chưa hết"
+          ],
+          [
+            "Risk-based testing",
+            "Ưu tiên phạm vi, mức độ và nỗ lực test dựa trên rủi ro sản phẩm.",
+            "Rủi ro cao kiểm trước"
+          ]
+        ],
+        "tip": "Lỗi làm giảm chất lượng sản phẩm → product; thiếu người, thời gian hay công cụ → project."
+      },
+      {
+        "title": "Ước lượng nỗ lực theo dữ liệu và chuyên gia",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Metrics-based",
+            "Dựa số liệu lịch sử và dự án tương tự.",
+            "Dữ liệu, chỉ số"
+          ],
+          [
+            "Expert-based",
+            "Dựa ý kiến chuyên gia, đồng thuận như Wideband Delphi, Planning Poker.",
+            "Chuyên gia, bỏ phiếu"
+          ],
+          [
+            "Three-point / PERT",
+            "Ước lượng từ lạc quan O, khả dĩ M, bi quan P; nếu đề dùng PERT: E=(O+4M+P)/6.",
+            "Ba điểm O, M, P"
+          ]
+        ],
+        "tip": "Theo lý thuyết, Planning Poker là ước lượng chuyên gia; quiz CST từng chọn nhóm 1,5,6, nên xem ghi chú đáp án gốc."
+      },
+      {
+        "title": "Phân biệt chiến lược kiểm thử",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Analytical",
+            "Dựa phân tích rủi ro hoặc yêu cầu.",
+            "Risk, requirements"
+          ],
+          [
+            "Methodical",
+            "Dựa tập điều kiện, checklist hoặc phân loại chuẩn.",
+            "Checklist"
+          ],
+          [
+            "Directed / Consultative",
+            "Dựa chỉ dẫn hoặc tư vấn chuyên gia/bên liên quan.",
+            "Chuyên gia định hướng"
+          ],
+          [
+            "Reactive",
+            "Phản ứng theo hệ thống và kết quả test; có thể dùng khám phá.",
+            "Phản ứng, exploratory"
+          ],
+          [
+            "Regression-averse",
+            "Tập trung tránh lỗi hồi quy, duy trì bộ ca phù hợp.",
+            "Tránh hồi quy"
+          ],
+          [
+            "Process-compliant",
+            "Tuân thủ quy trình hoặc chuẩn được xác định.",
+            "Chuẩn, quy trình"
+          ]
+        ],
+        "tip": "Từ khóa trong câu là cách dùng để chọn ca: risk → analytical, checklist → methodical, expert → consultative."
+      },
+      {
+        "title": "Severity – Priority – Configuration management",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Severity",
+            "Mức độ nghiêm trọng/ảnh hưởng của khiếm khuyết.",
+            "Ảnh hưởng"
+          ],
+          [
+            "Priority",
+            "Mức ưu tiên và tính cấp bách khi xử lý.",
+            "Sửa trước hay sau"
+          ],
+          [
+            "Defect management",
+            "Ghi, phân loại, phân công, sửa, xác nhận, đóng hoặc mở lại.",
+            "Vòng đời lỗi"
+          ],
+          [
+            "Configuration management",
+            "Nhận dạng, kiểm soát phiên bản sản phẩm và testware.",
+            "Phiên bản, tái lập"
+          ]
+        ],
+        "tip": "Severity phản ánh tác động; priority phản ánh mức cần sửa sớm. Lỗi nặng không luôn có priority cao nhất."
       }
     ]
   },
@@ -1013,6 +2008,225 @@ window.STUDY_NOTES={
           "về lý thuyết coverage đo khi chạy thuộc hỗ trợ động.",
           "Câu bắt đầu triển khai tự động hóa quiz chọn đào tạo đội ngũ."
         ]
+      }
+    ],
+    "tables": [
+      {
+        "title": "Công cụ quản lý – thiết kế – thực thi",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Test management tool",
+            "Quản lý kế hoạch, độ truy vết, test case và kết quả.",
+            "Kế hoạch, traceability"
+          ],
+          [
+            "Test design tool",
+            "Hỗ trợ tạo ca kiểm thử và dữ liệu.",
+            "Sinh ca, dữ liệu"
+          ],
+          [
+            "Test execution tool",
+            "Thực hiện ca tự động và ghi kết quả, ví dụ Selenium.",
+            "Chạy script"
+          ],
+          [
+            "Requirement management tool",
+            "Quản lý yêu cầu, thay đổi và liên kết với ca kiểm thử.",
+            "Yêu cầu, truy vết"
+          ],
+          [
+            "Defect management tool",
+            "Ghi, phân loại, theo dõi trạng thái và vòng đời lỗi.",
+            "Issue, defect"
+          ]
+        ],
+        "tip": "Quản lý là theo dõi, thiết kế là sinh ca, thực thi là chạy và ghi kết quả."
+      },
+      {
+        "title": "Static analysis – Review – Coverage – Dynamic analysis",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Static analysis tool",
+            "Phân tích mã không chạy chương trình.",
+            "Code smell, mã chết"
+          ],
+          [
+            "Review tool",
+            "Hỗ trợ nhận xét, trao đổi và theo dõi phát hiện review.",
+            "Nhận xét tài liệu"
+          ],
+          [
+            "Coverage tool",
+            "Đo mức câu lệnh, nhánh hoặc cấu trúc đã được kiểm thử.",
+            "Độ bao phủ"
+          ],
+          [
+            "Dynamic analysis tool",
+            "Quan sát chương trình lúc chạy, tìm vấn đề bộ nhớ/tài nguyên.",
+            "Memory leak, runtime"
+          ]
+        ],
+        "tip": "Theo lý thuyết, coverage đo khi chạy là công cụ hỗ trợ động; câu CST cụ thể từng chọn kèm coverage trong nhóm hỗ trợ tĩnh."
+      },
+      {
+        "title": "Performance – Monitoring – CI – Configuration tool",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Performance testing tool",
+            "Sinh tải, đo phản hồi/thông lượng; ví dụ LoadRunner.",
+            "Load, response time"
+          ],
+          [
+            "Monitoring tool",
+            "Theo dõi dịch vụ và cảnh báo chỉ số vận hành.",
+            "CPU, cảnh báo"
+          ],
+          [
+            "Continuous Integration (CI)",
+            "Tích hợp mã, build và chạy test khi có thay đổi.",
+            "Pipeline, build"
+          ],
+          [
+            "Configuration management tool",
+            "Kiểm soát phiên bản mã, sản phẩm, testware.",
+            "Version, truy xuất build"
+          ]
+        ],
+        "tip": "Performance mô phỏng tải; Monitoring theo dõi chỉ số liên tục; CI tự động build/test; Configuration quản lý phiên bản."
+      },
+      {
+        "title": "Unit framework – Test harness – Stub – Driver",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Unit test framework",
+            "Cấu trúc viết, chạy và xác nhận ca kiểm thử đơn vị.",
+            "Assertion, PHPUnit/JUnit"
+          ],
+          [
+            "Test harness",
+            "Môi trường và thành phần hỗ trợ chạy kiểm thử.",
+            "Driver, stub, tiện ích"
+          ],
+          [
+            "Stub",
+            "Thay thành phần mà đơn vị đang kiểm gọi.",
+            "Được gọi"
+          ],
+          [
+            "Driver",
+            "Thay thành phần gọi đơn vị đang kiểm.",
+            "Gọi"
+          ]
+        ],
+        "tip": "Framework cung cấp cấu trúc ca và assertion; harness chuẩn bị cơ chế hỗ trợ chạy, có thể gồm stub/driver."
+      },
+      {
+        "title": "Data-driven – Keyword-driven",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Data-driven",
+            "Cùng script chạy với nhiều dòng dữ liệu bên ngoài.",
+            "Excel/CSV, nhiều dữ liệu"
+          ],
+          [
+            "Keyword-driven",
+            "Từ khóa biểu diễn hành động kiểm thử, ánh xạ tới hàm.",
+            "Login, Click, Verify"
+          ]
+        ],
+        "tip": "Data-driven thay dữ liệu, giữ logic script; Keyword-driven mô tả thao tác bằng từ khóa ánh xạ tới hàm."
+      },
+      {
+        "title": "TDD – BDD – ATDD – MBT",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "TDD",
+            "Viết test trước, viết mã để pass rồi refactor.",
+            "Red – Green – Refactor"
+          ],
+          [
+            "BDD",
+            "Mô tả hành vi mong đợi bằng ví dụ có ngôn ngữ chung.",
+            "Given – When – Then"
+          ],
+          [
+            "ATDD",
+            "Thống nhất ví dụ chấp nhận giữa nghiệp vụ, dev, tester trước mã.",
+            "Acceptance trước"
+          ],
+          [
+            "MBT",
+            "Sinh test case từ mô hình hành vi/hệ thống.",
+            "Model → test case"
+          ]
+        ],
+        "tip": "MBT sinh ca từ mô hình; TDD viết test trước mã; BDD hành vi; ATDD tiêu chí chấp nhận."
+      },
+      {
+        "title": "Chọn công cụ – Pilot – Triển khai và rủi ro",
+        "headers": [
+          "Khái niệm",
+          "Phân biệt / ý cần nhớ",
+          "Từ khóa chọn đáp án"
+        ],
+        "rows": [
+          [
+            "Tool selection",
+            "Xét nhu cầu, tương thích, chi phí, kỹ năng, hỗ trợ.",
+            "Chọn phù hợp"
+          ],
+          [
+            "Pilot",
+            "Thử nghiệm phạm vi nhỏ để đánh giá cách dùng, bảo trì và hiệu quả.",
+            "Thử nhỏ"
+          ],
+          [
+            "Rollout",
+            "Đào tạo, triển khai dần, hỗ trợ và lấy phản hồi.",
+            "Mở rộng có kiểm soát"
+          ],
+          [
+            "Benefit",
+            "Lặp lại, nhất quán, tiết kiệm việc lặp và số liệu khách quan.",
+            "Hiệu quả công việc lặp"
+          ],
+          [
+            "Risk",
+            "Chi phí học/bảo trì, kỳ vọng phi thực tế, script lỗi thời, phụ thuộc công cụ.",
+            "Không tự bảo đảm chất lượng"
+          ]
+        ],
+        "tip": "Pilot là thử nhỏ trước nhân rộng; tự động hóa không loại bỏ kiểm thử thủ công hay nhu cầu bảo trì."
       }
     ]
   }

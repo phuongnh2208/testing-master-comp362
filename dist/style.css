@@ -108,3 +108,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#416
  .note-compare-table td:last-child{padding-bottom:0}
  .note-compare-table td::before{content:attr(data-label) ': ';font-weight:600;color:#647691}
 }
+
+.note-compare{scroll-margin-top:100px}.note-compare-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:20px 0 8px}.note-compare-jump select{flex:1;min-width:0;max-width:100%;width:100%;padding:10px 12px;border:1px solid #c9d8e5;border-radius:9px;background:#fff;color:#294b66;font:inherit}

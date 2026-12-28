@@ -191,13 +191,27 @@ console.log('Note formatting: all chapters structured, ordered principles, bulle
 vm.runInContext(`
 openNotes(3);
 let rolesHtml=$('note-rows').innerHTML;
-assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===2,'two review tables');
+assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===5,'five static testing tables');
 for(const role of ['Author','Management','Review Leader','Moderator','Reviewer','Scribe','Walkthrough','Inspection'])assertTest(rolesHtml.includes(role),'missing '+role);
 noteQuery='moderator';renderNoteRows();assertTest($('note-rows').innerHTML.includes('note-compare-table')&&$('note-rows').innerHTML.includes('Moderator'),'search review tables');
 openNotes(5);rolesHtml=$('note-rows').innerHTML;
-assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===1,'management table');
+assertTest((rolesHtml.match(/class="note-compare-table"/g)||[]).length===8,'eight management tables');
 for(const role of ['Test Manager','Test Lead','Tester','Developer'])assertTest(rolesHtml.includes(role),'missing '+role);
 noteQuery='zzzzzz';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Không tìm thấy'),'comparison empty search');
-for(const ch of [1,2,4,6]){openNotes(ch);assertTest(!$('note-rows').innerHTML.includes('note-compare-table'),'other chapters unchanged')}
-console.log('Role tables: chapter 3 (two tables), chapter 5 (one table), search and other chapters PASS');
+const expected=[6,7,5,6,8,7];
+let totalTables=0;
+for(let ch=1;ch<=6;ch++){
+ openNotes(ch);
+ const chapter=window.STUDY_NOTES[ch],html=$('note-rows').innerHTML;
+ assertTest(chapter.tables.length===expected[ch-1],'chapter '+ch+' comparison data');
+ assertTest((html.match(/class="note-compare-table"/g)||[]).length===expected[ch-1],'chapter '+ch+' comparison rendering');
+ assertTest(html.includes('Bảng so sánh ('+expected[ch-1]+')')&&html.includes('id="note-table-0"'),'jump menu');
+ assertTest(new Set(chapter.tables.map(t=>t.title)).size===chapter.tables.length,'distinct table topics');
+ for(const t of chapter.tables){assertTest(t.headers.length===3&&t.tip&&t.rows.length>=2&&t.rows.every(r=>r.length===3&&r.every(c=>typeof c==='string'&&c.trim())),'valid rows and exam cue')}
+ totalTables+=chapter.tables.length;
+}
+assertTest(totalTables===39,'39 comparison tables');
+openNotes(2);noteQuery='bottom-up';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Top-down – Bottom-up'),'search chapter 2 table');
+openNotes(6);noteQuery='keyword-driven';renderNoteRows();assertTest($('note-rows').innerHTML.includes('Data-driven – Keyword-driven'),'search chapter 6 table');
+console.log('Comparison tables: all 39 tables across six chapters, original roles, row schema, jump menu and search PASS');
 `,ctx)
